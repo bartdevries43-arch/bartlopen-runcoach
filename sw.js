@@ -1,10 +1,10 @@
 /* Eenvoudige offline-cache voor Run Coach. Verhoog CACHE bij elke update. */
-const CACHE = "runcoach-dave-v4-kim-polish-x-shift-c2-c3-logo3-p2-u2-m2-bugfix-schuifmelding-opslag-aftel-koppen-rec-smal-datum-5230-wk";
+const CACHE = "runcoach-dave-v4-kim-polish-x-shift-c2-c3-logo3-p2-u2-m2-bugfix-schuifmelding-opslag-aftel-koppen-rec-smal-datum-5230-wk-kop";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=7-c2-c3-p2-u2-m2-bugfix-schuifmelding-opslag-aftel-koppen-rec-smal-datum-5230-wk",
-  "./app.js?v=7-c2-c3-p2-u2-m2-bugfix-schuifmelding-opslag-aftel-koppen-rec-smal-datum-5230-wk",
+  "./styles.css?v=7-c2-c3-p2-u2-m2-bugfix-schuifmelding-opslag-aftel-koppen-rec-smal-datum-5230-wk-kop",
+  "./app.js?v=7-c2-c3-p2-u2-m2-bugfix-schuifmelding-opslag-aftel-koppen-rec-smal-datum-5230-wk-kop",
   "./coach.jpg",
   "./coach-logo.png",
   "./bartlopen-runcoach.png",
