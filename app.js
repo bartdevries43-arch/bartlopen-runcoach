@@ -1,5 +1,5 @@
 /* ================================================================== *
- *  Dave's 10K, Run Coach
+ *  Dave's 10K, Run Coach · vanaf 21 dec 2026 vervolgblok t/m de 10 km testloop van 13 mrt 2027
  *  Vast schema + invullen/afvinken, Strava-achtige stats, badges.
  *  Alles lokaal in de browser. Geen server nodig (werkt ook via file://).
  * ================================================================== */
@@ -29,7 +29,7 @@ const RUNNER = CONFIG.runner;
 const GOAL = CONFIG.goal;
 const START_DATE = CONFIG.startDate;
 const STORE_KEY = CONFIG.storeKey;
-const TOTAL_WEEKS = 26;
+const TOTAL_WEEKS = 38;
 const UNIT = CONFIG.unit === "min" ? "min" : "km";
 const UNIT_LABEL = UNIT;
 const nlNum = (v) => String(v).replace(".", ",");
@@ -272,6 +272,70 @@ const PLAN = [
     wo({ zone: "duur", km: 5, title: "4 km los + 3× 200 m", kind: "Soepel", goal: "Aanscherpen", blocks: ["4 km rustig", "3× 200 m op 10 km-tempo", "Alles licht en kort, daarna rust tot zaterdag"] }),
     za({ zone: "doel", km: 12, title: "🏁 10 km tijdrit", kind: "Doelrace", goal: "Zaterdag 19 december · onder 52:30", why: "In september liep je je 10 km onder 55 minuten. Nu gaan we voor 52:30, dat is 5:15 per kilometer. De sleutel zit in de eerste twee kilometer: die voelen altijd te makkelijk en gaan dan te hard. Start op tempo en leeg de laatste drie.", blocks: ["1,5 km inlopen plus 3 korte versnellingen", "Eerste 2 km op 5:15–5:20/km, niet sneller", "Km 3 tot 7 op 5:15/km, zoek je ritme", "Laatste 3 km legen op gevoel", "Onder 52:30 is gemiddeld 5:15, dus 5 seconden verlies per km kost je het doel", "1 km uitlopen. Zet 'm op, strijder! 🏅"] }),
   ]},
+  /* ===== Vervolgblok (13 dec 2026): rustig verder bouwen na de tijdrit van 19 dec =====
+     Geen wedstrijd gepland. Lange duurloop 12-16 km, weekvolume 23-34 km (zelfde
+     niveau als het najaar), rustweken 27, 31 en 35. Sluit af met een 10 km
+     testloop op za 13 maart 2027. */
+  { week: 27, dates: "21–27 dec", phase: "Fase 10 · Herstel na je tijdrit", recovery: true, sessions: [
+    ma({ zone: "herstel", km: 6, title: "6 km herstel", kind: "Herstel", goal: "Bijkomen van je tijdrit", why: "Een 10 km tijdrit op de limiet vraagt meer herstel dan je denkt. Deze week loop je kort en rustig. Daarna bouwen we rustig verder.", blocks: ["6 km heel rustig, langzamer dan 6:45/km"] }),
+    wo({ zone: "duur", km: 7, title: "7 km met 4 versnellingen", kind: "Soepel", goal: "Benen weer soepel", blocks: ["6 km op 6:00–6:30/km", "Daarna 4× 100 m soepel versnellen, nooit sprinten"] }),
+    za({ zone: "duur", km: 10, title: "10 km rustig", kind: "Rustige duurloop", goal: "Tweede kerstdag: je kerstloop 🎄", blocks: ["10 km op 6:15–6:45/km", "Druk met kerst? Schuif gerust een dag"] }),
+  ]},
+  { week: 28, dates: "28 dec–3 jan", phase: "Fase 11 · Rustig verder bouwen", sessions: [
+    ma({ zone: "duur", km: 7, title: "7 km rustig", goal: "Het oude jaar uitlopen", blocks: ["7 km op 6:00–6:30/km"] }),
+    wo({ zone: "interval", km: 8, title: "Fartlek: 8× 1 min vlot", kind: "Kwaliteit", goal: "Speels tempo maken", blocks: ["1,5 km inlopen", "8× 1 min vlot op 4:50–5:05/km, met 1 min rustig joggen ertussen", "1,5 km uitlopen"] }),
+    za({ zone: "lang", km: 12, title: "12 km rustig", goal: "Je eerste lange loop van 2027", blocks: ["12 km op 6:15–6:45/km"] }),
+  ]},
+  { week: 29, dates: "4–10 jan", phase: "Fase 11 · Rustig verder bouwen", sessions: [
+    ma({ zone: "duur", km: 8, title: "8 km rustig", goal: "Basis", blocks: ["8 km op 6:00–6:30/km"] }),
+    wo({ zone: "tempo", km: 9, title: "3× 2 km tempo", kind: "Kwaliteit", goal: "Stevig, maar onder controle", blocks: ["1,5 km inlopen plus 3 versnellingen", "3× 2 km op 5:10–5:20/km, met 2 min rustig joggen ertussen", "1,5 km uitlopen"] }),
+    za({ zone: "lang", km: 13, title: "13 km rustig", goal: "Lange duurloop", blocks: ["13 km op 6:15–6:45/km"] }),
+  ]},
+  { week: 30, dates: "11–17 jan", phase: "Fase 11 · Rustig verder bouwen", sessions: [
+    ma({ zone: "duur", km: 8, title: "8 km rustig", goal: "Basis", blocks: ["8 km op 6:00–6:30/km"] }),
+    wo({ zone: "interval", km: 9, title: "6× 800 m", kind: "Kwaliteit", goal: "Lekker scherp", blocks: ["1,5 km inlopen plus 3 versnellingen", "6× 800 m op 4:50–5:00/km, met 2 min rustig joggen ertussen", "1,5 km uitlopen"] }),
+    za({ zone: "lang", km: 14, title: "14 km rustig", goal: "Lange duurloop", blocks: ["14 km op 6:15–6:45/km"] }),
+  ]},
+  { week: 31, dates: "18–24 jan", phase: "Fase 11 · Rustig verder bouwen", recovery: true, sessions: [
+    ma({ zone: "herstel", km: 6, title: "6 km herstel", kind: "Herstel", goal: "Rustweek, je lichaam maakt de winst", blocks: ["6 km heel rustig"] }),
+    wo({ zone: "duur", km: 7, title: "7 km met 5× 1 min vlot", kind: "Soepel", goal: "Scherp zonder moe te worden", blocks: ["2 km inlopen", "5× 1 min vlot op 5:00/km, met 2 min joggen ertussen", "1,5 km uitlopen"] }),
+    za({ zone: "duur", km: 11, title: "11 km rustig", kind: "Rustige duurloop", goal: "Kort lang", blocks: ["11 km op 6:15–6:45/km"] }),
+  ]},
+  { week: 32, dates: "25–31 jan", phase: "Fase 12 · Sterker worden", sessions: [
+    ma({ zone: "duur", km: 8, title: "8 km rustig", goal: "Basis", blocks: ["8 km op 6:00–6:30/km"] }),
+    wo({ zone: "tempo", km: 10, title: "2× 3 km tempo", kind: "Kwaliteit", goal: "Langer op tempo", blocks: ["1,5 km inlopen plus 3 versnellingen", "2× 3 km op 5:10–5:20/km, met 3 min rustig joggen ertussen", "1,5 km uitlopen"] }),
+    za({ zone: "lang", km: 14, title: "14 km rustig", goal: "Lange duurloop", blocks: ["14 km op 6:15–6:45/km"] }),
+  ]},
+  { week: 33, dates: "1–7 feb", phase: "Fase 12 · Sterker worden", sessions: [
+    ma({ zone: "duur", km: 8, title: "8 km rustig", goal: "Basis", blocks: ["8 km op 6:00–6:30/km"] }),
+    wo({ zone: "interval", km: 9, title: "Heuvels: 8× 1 min omhoog", kind: "Kwaliteit", goal: "Kracht in je benen", why: "Heuvels zijn krachttraining voor hardlopers. Je wordt sterker en je pas krachtiger, zonder de dreun van vlakke snelheid.", blocks: ["2 km inlopen", "8× 1 min stevig een heuvel of brug op, met rustig terug naar beneden joggen ertussen", "2 km uitlopen"] }),
+    za({ zone: "lang", km: 15, title: "15 km rustig", goal: "Lange duurloop", blocks: ["15 km op 6:15–6:45/km"] }),
+  ]},
+  { week: 34, dates: "8–14 feb", phase: "Fase 12 · Sterker worden", sessions: [
+    ma({ zone: "duur", km: 9, title: "9 km rustig", goal: "Basis", blocks: ["9 km op 6:00–6:30/km"] }),
+    wo({ zone: "tempo", km: 10, title: "20 min tempo aan één stuk", kind: "Kwaliteit", goal: "Je omslagpunt oprekken", blocks: ["1,5 km inlopen plus 3 versnellingen", "20 min op 5:15–5:25/km, aan één stuk", "2 km uitlopen"] }),
+    za({ zone: "lang", km: 15, title: "15 km met vlotte finish", goal: "Sterk eindigen", blocks: ["13 km op 6:15–6:45/km", "Laatste 2 km op 5:40–5:50/km als je je goed voelt"] }),
+  ]},
+  { week: 35, dates: "15–21 feb", phase: "Fase 12 · Sterker worden", recovery: true, sessions: [
+    ma({ zone: "herstel", km: 6, title: "6 km herstel", kind: "Herstel", goal: "Rustweek", blocks: ["6 km heel rustig"] }),
+    wo({ zone: "duur", km: 7, title: "7 km met 4 versnellingen", kind: "Soepel", goal: "Los en scherp", blocks: ["6 km op 6:00–6:30/km", "Daarna 4× 100 m soepel versnellen"] }),
+    za({ zone: "duur", km: 12, title: "12 km rustig", kind: "Rustige duurloop", goal: "Fris de laatste fase in", blocks: ["12 km op 6:15–6:45/km"] }),
+  ]},
+  { week: 36, dates: "22–28 feb", phase: "Fase 13 · Scherp naar je testloop", sessions: [
+    ma({ zone: "duur", km: 8, title: "8 km rustig", goal: "Basis", blocks: ["8 km op 6:00–6:30/km"] }),
+    wo({ zone: "interval", km: 10, title: "5× 1 km", kind: "Kwaliteit", goal: "Net onder je 10 km-tempo", blocks: ["1,5 km inlopen plus 3 versnellingen", "5× 1 km op 4:55–5:05/km, met 2,5 min rustig joggen ertussen", "1,5 km uitlopen"] }),
+    za({ zone: "lang", km: 16, title: "16 km rustig", goal: "Langste duurloop van dit blok", blocks: ["16 km op 6:15–6:45/km"] }),
+  ]},
+  { week: 37, dates: "1–7 mrt", phase: "Fase 13 · Scherp naar je testloop", sessions: [
+    ma({ zone: "duur", km: 8, title: "8 km rustig", goal: "Basis", blocks: ["8 km op 6:00–6:30/km"] }),
+    wo({ zone: "doel", km: 9, title: "3× 2 km op doeltempo", kind: "Kwaliteit", goal: "Je ritme voor de testloop", blocks: ["1,5 km inlopen plus 3 versnellingen", "3× 2 km op 5:10–5:15/km, met 3 min joggen ertussen", "1 km uitlopen"] }),
+    za({ zone: "lang", km: 13, title: "13 km rustig", goal: "Iets korter, fris naar de testweek", blocks: ["13 km op 6:15–6:45/km"] }),
+  ]},
+  { week: 38, dates: "8–14 mrt", phase: "Fase 13 · Scherp naar je testloop", finish: true, raceLabel: "⏱️ Testloop · 10 km", raceSub: "10 km testloop · zaterdag 13 maart", sessions: [
+    ma({ zone: "duur", km: 6, title: "6 km + versnellingen", kind: "Soepel", goal: "Benen los", blocks: ["6 km op 6:00–6:30/km", "4× 100 m soepel"] }),
+    wo({ zone: "duur", km: 5, title: "4 km los + 3× 200 m", kind: "Soepel", goal: "Aanscherpen", blocks: ["4 km rustig", "3× 200 m op 10 km-tempo, met 200 m joggen ertussen", "Alles licht en kort, daarna rust tot zaterdag"] }),
+    za({ zone: "doel", km: 13, title: "⏱️ 10 km testloop", kind: "Testloop", goal: "Hoe snel ben je nu?", why: "Geen wedstrijd, wel een meetmoment. In december liep je je tijdrit, nu kijken we wat een winter rustig doorbouwen heeft opgeleverd. Vul je tijd en afstand in, dan groeien je tempo's in de app mee.", blocks: ["2 km inlopen plus 3 versnellingen", "10 km zo gelijkmatig mogelijk: start rond 5:15/km en versnel na halverwege als het goed voelt", "1 km uitlopen", "Vul bij afstand de 10 km van de testloop in"] }),
+  ]},
 ];
 
 /* --- Extra advies (info-kaarten) ----------------------------------- */
@@ -299,11 +363,13 @@ const INFO = [
     "Liep je in september net geen 55 of ging de tijdrit niet door? Laat het weten, dan stel ik de tempo's bij. Zoals het nu staat gaan we uit van ruim onder 55.",
     "De weken 13 tot 16 waren je herstartweken. Heb je in die tijd weinig gelopen, begin dan bij week 17 en gebruik de schuifknop onderaan.",
   ]},
-  { icon: "🎯", title: "Taper & raceweek", items: [
-    "Week 11–12: omvang omlaag, intensiteit kort scherp houden.",
-    "Je moet je bijna té fris voelen, dat is de bedoeling.",
-    "10 km in ≈ 55 min = ongeveer 5:30/km.",
-    "Start rustig, bouw op, laatste 2 km legen.",
+  { icon: "❄️", title: "Je vervolgblok", items: [
+    "Na je tijdrit van 19 december bouwen we rustig verder, zonder wedstrijd die je opjaagt.",
+    "Je loopt drie keer per week: maandag rustig, woensdag een kwaliteitstraining en zaterdag je lange duurloop.",
+    "De lange duurloop blijft rond de 12 tot 16 km. Je weekvolume blijft op het niveau van je najaar.",
+    "Week 27, 31 en 35 zijn rustweken. Daar word je sterker van.",
+    "Op zaterdag 13 maart loop je een 10 km testloop. Dan zien we wat de winter je heeft opgeleverd.",
+    "Vind je een leuke 10 km-wedstrijd in het voorjaar? Laat het weten, dan schuiven we de weken ernaartoe.",
   ]},
 ];
 
@@ -319,6 +385,7 @@ const BADGES = [
   { id: "finish", icon: "🏅",  name: "Finisher",          desc: "10 km tijdrit september", test: (s) => s.sepDone },
   { id: "dec",    icon: "🎯",  name: "Tweede tijdrit",    desc: "10 km tijdrit december",  test: (s) => s.decDone },
   { id: "sub",    icon: "🏆",  name: "Onder 52:30",       desc: "10 km binnen 52:30",      test: (s) => s.sub5230 },
+  { id: "winter", icon: "❄️",  name: "Winterloper",       desc: "10 km testloop gelopen",  test: (s) => s.raceDone },
 ];
 
 /* ================================================================== *
